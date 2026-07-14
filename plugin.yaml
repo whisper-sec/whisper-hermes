@@ -1,0 +1,17 @@
+# Whisper - Hermes plugin manifest.
+# Drop this repo into ~/.hermes/plugins/whisper/ or `hermes plugins install whisper-sec/whisper-hermes --enable`.
+name: whisper
+version: 0.1.0
+description: >-
+  Give a Hermes agent a real, routable, verifiable Whisper network identity. Keyless verify/RDAP
+  for everyone; the full control plane and /128 egress with your Whisper API key.
+author: Whisper Security
+homepage: https://whisper.online
+license: MIT
+entrypoint: __init__.py
+register: register
+# Two-tier: no key -> whisper_verify + whisper_rdap; WHISPER_API_KEY set -> all 8 tools + egress.
+requires:
+  # The Whisper CLI must be on PATH (the plugin bridges to `whisper mcp`).
+  binaries:
+    - whisper
