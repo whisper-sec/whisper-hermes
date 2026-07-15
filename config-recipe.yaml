@@ -1,6 +1,8 @@
 # Add this block to ~/.hermes/config.yaml under mcp_servers, then restart Hermes.
 # Hermes auto-registers each Whisper tool as mcp_whisper_<tool>. Keyless verify/RDAP work with
-# no key (2 tools). To unlock the control + egress tools (8 tools), give the server your key one
+# no key (2 tools). To unlock the keyed surface - the control + egress tools plus the
+# whisper.security graph tools (whisper_graph_query raw Cypher + the 29-recipe catalog:
+# whisper_identify, whisper_assess, whisper_typosquat, ...) - give the server your key one
 # of two ways - Hermes does NOT forward your shell environment to MCP subprocesses:
 #   1. run `whisper login` once (writes a key file the CLI reads via HOME), OR
 #   2. uncomment the `env:` block below and paste your key there.

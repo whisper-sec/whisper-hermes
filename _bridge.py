@@ -2,8 +2,9 @@
 # Copyright (c) 2026 viaGraph B.V. (Whisper Security)
 #
 # A tiny, dependency-free stdio bridge to `whisper mcp` (newline-delimited JSON-RPC 2.0). The
-# Hermes plugin registers the live Whisper tool surface (2 keyless, or all 8 with a key) and
-# forwards calls here - one mechanism, no re-implemented Whisper protocol.
+# Hermes plugin registers the live Whisper tool surface (2 verify tools keyless; the full
+# control + egress + security-graph surface with a key) and forwards calls here - one
+# mechanism, no re-implemented Whisper protocol.
 
 import json
 import os

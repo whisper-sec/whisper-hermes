@@ -10,7 +10,8 @@ homepage: https://whisper.online
 license: MIT
 entrypoint: __init__.py
 register: register
-# Two-tier: no key -> whisper_verify + whisper_rdap; WHISPER_API_KEY set -> all 8 tools + egress.
+# Two-tier: no key -> whisper_verify + whisper_rdap; WHISPER_API_KEY set -> the full control +
+# egress surface plus the whisper.security graph tools (whisper_graph_query + the recipe catalog).
 requires:
   # The Whisper CLI must be on PATH (the plugin bridges to `whisper mcp`).
   binaries:

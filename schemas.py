@@ -2,8 +2,9 @@
 # Copyright (c) 2026 viaGraph B.V. (Whisper Security)
 #
 # Tool schemas for the Hermes plugin. We derive them from the LIVE `whisper mcp` surface so the
-# schemas never drift from the CLI: keyless clients get 2 tools, keyed clients get all 8. This is
-# the single source of truth for what Hermes advertises.
+# schemas never drift from the CLI: keyless clients get the 2 verify tools, keyed clients get the
+# full surface (control + egress + the whisper.security graph tools). This is the single source
+# of truth for what Hermes advertises.
 
 from typing import Any, Dict, List
 

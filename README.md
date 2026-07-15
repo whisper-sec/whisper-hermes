@@ -20,8 +20,9 @@ mcp_servers:
     args: ["mcp"]
 ```
 
-This route is proven end-to-end on self-hosted Hermes (2 keyless / 8 keyed tools, `/128` egress, a
-real agent loop routing a call to `whisper_verify`).
+This route is proven end-to-end on self-hosted Hermes (keyless verify + the keyed control/egress
+tools, `/128` egress, a real agent loop routing a call to `whisper_verify`). With a current CLI
+(v0.130.0+) the keyed surface also includes the whisper.security graph tools (below).
 
 ## Native Python plugin (staged)
 
@@ -37,7 +38,21 @@ use the MCP recipe above.
 - **No key:** `whisper_verify` / `whisper_rdap` - verify whether any address or hostname is a real
   Whisper agent, and whose (2 tools).
 - **With your key:** the full control plane (`whisper_register`, `whisper_list`, `whisper_policy`,
-  `whisper_logs`, `whisper_revoke`, `whisper_egress_config`) - 8 tools - plus `/128` egress.
+  `whisper_logs`, `whisper_revoke`, `whisper_egress_config`), `/128` egress, plus the
+  whisper.security graph tools: `whisper_graph_query` (raw Cypher) and one tool per catalog
+  recipe (`whisper_identify`, `whisper_assess`, `whisper_typosquat`, ... 29 in all).
+
+## Query the security graph
+
+The keyed surface carries the [whisper.security](https://www.whisper.security) graph - 3.6B nodes
+(hostnames, IPs, ASNs, certs, threat intel), the same graph the Whisper resolver consults on every
+lookup. `whisper_graph_query` runs raw parameterised Cypher; each catalog recipe is its own tool.
+Just ask Hermes:
+
+> Run whisper_assess on 8.8.8.8 and tell me its threat posture.
+
+Docs: https://www.whisper.security/docs (the raw Cypher API:
+https://www.whisper.security/docs/cypher-api).
 
 > **Giving the recipe your key:** Hermes does **not** forward your shell environment to MCP
 > subprocesses, so `export WHISPER_API_KEY=…` alone stays at the 2 keyless tools. Unlock the keyed
