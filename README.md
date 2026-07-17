@@ -44,7 +44,7 @@ use the MCP recipe above.
 
 ## Query the security graph
 
-The keyed surface carries the [whisper.security](https://www.whisper.security) graph - 3.6B nodes
+The keyed surface carries the [whisper.security](https://www.whisper.security) graph - 7.4B nodes
 (hostnames, IPs, ASNs, certs, threat intel), the same graph the Whisper resolver consults on every
 lookup. `whisper_graph_query` runs raw parameterised Cypher; each catalog recipe is its own tool.
 Just ask Hermes:

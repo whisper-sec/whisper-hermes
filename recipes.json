@@ -4,9 +4,8 @@
   "flowRunEndpoint": "https://console.whisper.security/api/gallery/run",
   "docsBase": "https://www.whisper.security",
   "stats": {
-    "nodes": "3.67B",
-    "relationships": "30.8B",
-    "threatIndicators": "3.86M"
+    "nodes": "7.4B",
+    "relationships": "39B"
   },
   "docs": {
     "procedures": "https://www.whisper.security/docs/whisper-graph/procedures",

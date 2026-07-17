@@ -3,8 +3,8 @@
 Whisper gives an AI agent a **real network identity**: a routable IPv6 `/128` it
 egresses from, that reverse-DNS, RDAP, DANE and DNSSEC all resolve back to it, so any
 peer can verify *who* an agent is, and an operator can govern *what* it may reach. The same
-platform also lets you **query the whisper.security graph**: 3.67B nodes and 30.8B relationships
-of live internet infrastructure, with 3.86M threat indicators.
+platform also lets you **query the whisper.security graph**: 7.4B nodes and 39B relationships
+of live internet infrastructure, including threat intelligence.
 
 This context tells you how to use the Whisper tools that are available in this session.
 
